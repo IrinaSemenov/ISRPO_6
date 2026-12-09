@@ -36,3 +36,5 @@ class BmpImage {
 };
 
 uint32_t BmpRowSize(uint32_t width);
+
+bool BuildHeader(uint8_t* header, uint32_t width, uint32_t height, uint32_t pixels_size);

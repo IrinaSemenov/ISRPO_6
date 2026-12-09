@@ -1,7 +1,31 @@
 #include "bmp.h"
 
+const uint32_t kFileHeaderSize = 14;
+const uint32_t kInfoHeaderSize = 40;
+const uint32_t kBmpHeaderSize = kFileHeaderSize + kInfoHeaderSize;
+
+const uint8_t kSignature[2] = {'B', 'M'};
+const uint32_t kReserved = 0;
+const uint16_t kPlanes = 1;
+const uint16_t kBitsPerPixel = 24;
+const uint32_t kNoCompression = 0;
+const uint32_t kResolutionUnspecified = 0;
+
 const uint32_t kBytesPerPixel = 3;
 const uint32_t kRowAlignment = 4;
+
+void PutLe16(uint8_t*& cursor, const uint16_t value) {
+    cursor[0] = static_cast<uint8_t>(value & 0xFF);
+    cursor[1] = static_cast<uint8_t>((value >> 8) & 0xFF);
+    cursor += 2;
+}
+
+void PutLe32(uint8_t*& cursor, const uint32_t value) {
+    for (uint32_t i = 0; i < 4; i++) {
+        cursor[i] = static_cast<uint8_t>((value >> (8 * i)) & 0xFF);
+    }
+    cursor += 4;
+}
 
 uint32_t DivideRoundUp(const uint32_t value, const uint32_t divisor) {
     return (value + divisor - 1) / divisor;
@@ -9,4 +33,30 @@ uint32_t DivideRoundUp(const uint32_t value, const uint32_t divisor) {
 
 uint32_t BmpRowSize(uint32_t width) {
     return DivideRoundUp(width * kBytesPerPixel, kRowAlignment) * kRowAlignment;
+}
+
+bool BuildHeader(uint8_t* header, uint32_t width, uint32_t height, uint32_t pixels_size) {
+    uint8_t* cursor = header;
+
+    // BITMAPFILEHEADER
+    *cursor++ = kSignature[0];
+    *cursor++ = kSignature[1];
+    PutLe32(cursor, kBmpHeaderSize + pixels_size);
+    PutLe32(cursor, kReserved);
+    PutLe32(cursor, kBmpHeaderSize);
+
+    // BITMAPINFOHEADER
+    PutLe32(cursor, kInfoHeaderSize);
+    PutLe32(cursor, width);
+    PutLe32(cursor, height);
+    PutLe16(cursor, kPlanes);
+    PutLe16(cursor, kBitsPerPixel);
+    PutLe32(cursor, kNoCompression);
+    PutLe32(cursor, pixels_size);
+    PutLe32(cursor, kResolutionUnspecified);
+    PutLe32(cursor, kResolutionUnspecified);
+    PutLe32(cursor, 0);
+    PutLe32(cursor, 0);
+
+    return cursor == header + kBmpHeaderSize;
 }
