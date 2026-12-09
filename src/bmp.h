@@ -34,3 +34,5 @@ class BmpImage {
         uint32_t height_ = 0;
         std::vector<Pixel> pixels_;
 };
+
+uint32_t BmpRowSize(uint32_t width);
