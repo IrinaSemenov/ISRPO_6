@@ -10,6 +10,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_library(core
         src/main.cpp
+        src/bmp.cpp
+        src/bmp.h
 )
 target_include_directories(core PUBLIC src)
 
