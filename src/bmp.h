@@ -1,5 +1,6 @@
 #pragma once
 #include <cstdint>
+#include <filesystem>
 #include <vector>
 
 struct Pixel {
@@ -12,6 +13,8 @@ class BmpImage {
     public:
         BmpImage() = default;
         BmpImage(uint32_t width, uint32_t height, Pixel fill = {});
+
+        bool Save(const std::filesystem::path& path) const;
 
         uint32_t Width() const {
             return width_;

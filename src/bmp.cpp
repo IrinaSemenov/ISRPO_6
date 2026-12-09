@@ -1,5 +1,8 @@
 #include "bmp.h"
 
+#include <filesystem>
+#include <fstream>
+
 const uint32_t kFileHeaderSize = 14;
 const uint32_t kInfoHeaderSize = 40;
 const uint32_t kBmpHeaderSize = kFileHeaderSize + kInfoHeaderSize;
@@ -73,4 +76,36 @@ void FillRow(const BmpImage& image, uint32_t row, uint8_t* buffer, uint32_t row_
         buffer[x * kBytesPerPixel + 1] = pixel.g;
         buffer[x * kBytesPerPixel + 2] = pixel.r;
     }
+}
+
+bool BmpImage::Save(const std::filesystem::path& path) const {
+    if (width_ == 0 || height_ == 0) {
+        return false;
+    }
+
+    const uint32_t row_size = BmpRowSize(width_);
+    const uint32_t pixels_size = row_size * height_;
+
+    uint8_t header[kBmpHeaderSize] = {};
+    if (!BuildHeader(header, width_, height_, pixels_size)) {
+        return false;
+    }
+
+    std::ofstream file(path, std::ios::binary);
+
+    if (!file) {
+        return false;
+    }
+
+    file.write(reinterpret_cast<const char*>(header), sizeof(header));
+
+    std::vector<uint8_t> row_buffer(row_size);
+    for (uint32_t i = 0; i < height_; i++) {
+        // Первой идёт нижняя строка (bottom-up)
+        FillRow(*this, height_ - 1 - i, row_buffer.data(), row_size);
+        file.write(reinterpret_cast<const char*>(row_buffer.data()), row_size);
+    }
+
+    file.close();
+    return !file.fail();
 }
