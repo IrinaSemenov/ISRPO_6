@@ -60,3 +60,17 @@ bool BuildHeader(uint8_t* header, uint32_t width, uint32_t height, uint32_t pixe
 
     return cursor == header + kBmpHeaderSize;
 }
+
+void FillRow(const BmpImage& image, uint32_t row, uint8_t* buffer, uint32_t row_size) {
+    for (uint32_t i = 0; i < row_size; i++) {
+        buffer[i] = 0;
+    }
+
+    for (uint32_t x = 0; x < image.Width(); x++) {
+        const Pixel& pixel = image.At(x, row);
+
+        buffer[x * kBytesPerPixel] = pixel.b;
+        buffer[x * kBytesPerPixel + 1] = pixel.g;
+        buffer[x * kBytesPerPixel + 2] = pixel.r;
+    }
+}
