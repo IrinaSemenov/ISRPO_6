@@ -23,6 +23,10 @@ void PutLe16(uint8_t*& cursor, const uint16_t value) {
     cursor += 2;
 }
 
+uint16_t ReadLe16(const uint8_t* data) {
+    return static_cast<uint16_t>(data[0] | (data[1] << 8));
+}
+
 void PutLe32(uint8_t*& cursor, const uint32_t value) {
     for (uint32_t i = 0; i < 4; i++) {
         cursor[i] = static_cast<uint8_t>((value >> (8 * i)) & 0xFF);
@@ -123,8 +127,20 @@ bool ParseHeader(const uint8_t* header, BmpMetadata& meta) {
         return false;
     }
 
-    meta.pixel_offset = ReadLe32(header + 10);  // bfOffBits
-    meta.width = ReadLe32(header + 18);
-    meta.height = ReadLe32(header + 22);
+    const int32_t width = static_cast<int32_t>(ReadLe32(header + 18));
+    const int32_t height = static_cast<int32_t>(ReadLe32(header + 22));
+    const uint32_t pixel_offset = ReadLe32(header + 10);  // bfOffBits
+
+    const bool supported = ReadLe32(header + 14) >= kInfoHeaderSize && ReadLe16(header + 26) == kPlanes &&
+        ReadLe16(header + 28) == kBitsPerPixel && ReadLe32(header + 30) == kNoCompression &&
+        width > 0 && height > 0 && pixel_offset >= kBmpHeaderSize;
+
+    if (!supported) {
+        return false;
+    }
+
+    meta.width = static_cast<uint32_t>(width);
+    meta.height = static_cast<uint32_t>(height);
+    meta.pixel_offset = pixel_offset;
     return true;
 }
