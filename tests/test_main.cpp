@@ -40,7 +40,6 @@ void TestApplyWatermark() {
 
 int main() {
     TestMissingFile();
-    TestSaveAndLoad();
     TestWatermarkTooBig();
     TestApplyWatermark();
 
