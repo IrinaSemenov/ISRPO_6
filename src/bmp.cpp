@@ -150,3 +150,41 @@ void ReadRow(const uint8_t* buffer, const uint32_t row, BmpImage& image) {
         image.At(x, row) = {buffer[x * kBytesPerPixel], buffer[x * kBytesPerPixel + 1], buffer[x * kBytesPerPixel + 2]};
     }
 }
+
+bool BmpImage::Load(const std::filesystem::path& path) {
+    std::ifstream file(path, std::ios::binary);
+    if (!file.is_open()) {
+        return false;
+    }
+
+    uint8_t header[kBmpHeaderSize];
+    file.read(reinterpret_cast<char*>(header), sizeof(header));
+
+    if (file.gcount() != static_cast<std::streamsize>(sizeof(header))) {
+        return false;
+    }
+
+    BmpMetadata meta;
+    if (!ParseHeader(header, meta)) {
+        return false;
+    }
+
+    file.seekg(meta.pixel_offset);
+
+    const uint32_t row_size = BmpRowSize(meta.width);
+    BmpImage loaded(meta.width, meta.height);
+    std::vector<uint8_t> row_buffer(row_size);
+
+    for (uint32_t i = 0; i < meta.height; i++) {
+        file.read(reinterpret_cast<char*>(row_buffer.data()), row_size);
+
+        if (file.gcount() != static_cast<std::streamsize>(row_size)) {
+            return false;
+        }
+
+        ReadRow(row_buffer.data(), meta.height - 1 - i, loaded);
+    }
+
+    *this = std::move(loaded);
+    return true;
+}

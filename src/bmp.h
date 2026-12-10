@@ -14,6 +14,8 @@ class BmpImage {
         BmpImage() = default;
         BmpImage(uint32_t width, uint32_t height, Pixel fill = {});
 
+        bool Load(const std::filesystem::path& path);
+
         bool Save(const std::filesystem::path& path) const;
 
         uint32_t Width() const {
