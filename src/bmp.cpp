@@ -144,3 +144,9 @@ bool ParseHeader(const uint8_t* header, BmpMetadata& meta) {
     meta.pixel_offset = pixel_offset;
     return true;
 }
+
+void ReadRow(const uint8_t* buffer, const uint32_t row, BmpImage& image) {
+    for (uint32_t x = 0; x < image.Width(); x++) {
+        image.At(x, row) = {buffer[x * kBytesPerPixel], buffer[x * kBytesPerPixel + 1], buffer[x * kBytesPerPixel + 2]};
+    }
+}

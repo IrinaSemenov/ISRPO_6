@@ -51,3 +51,5 @@ struct BmpMetadata {
 };
 
 bool ParseHeader(const uint8_t* header, BmpMetadata& meta);
+
+void ReadRow(const uint8_t* buffer, uint32_t row, BmpImage& image);
