@@ -7,7 +7,7 @@ static uint8_t SumTwoPixels(uint8_t first_p, uint8_t second_p,
     uint32_t sum_in_int =
         static_cast<uint32_t>(first_p) * (UINT8_MAX - opacity) +
         static_cast<uint32_t>(second_p) * opacity;
-    uint8_t rez_p = sum_in_int / (UINT8_MAX);
+    uint8_t rez_p = (sum_in_int + 127) / (UINT8_MAX);
     return rez_p;
 }
 
