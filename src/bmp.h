@@ -43,3 +43,11 @@ uint32_t BmpRowSize(uint32_t width);
 bool BuildHeader(uint8_t* header, uint32_t width, uint32_t height, uint32_t pixels_size);
 
 void FillRow(const BmpImage& image, uint32_t row, uint8_t* buffer, uint32_t row_size);
+
+struct BmpMetadata {
+    uint32_t width = 0;
+    uint32_t height = 0;
+    uint32_t pixel_offset = 0; // bfOffBits: где начинаются пиксели в файле
+};
+
+bool ParseHeader(const uint8_t* header, BmpMetadata& meta);

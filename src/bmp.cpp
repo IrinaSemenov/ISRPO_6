@@ -30,6 +30,14 @@ void PutLe32(uint8_t*& cursor, const uint32_t value) {
     cursor += 4;
 }
 
+uint32_t ReadLe32(const uint8_t* data) {
+    uint32_t value = 0;
+    for (uint32_t i = 0; i < 4; i++) {
+        value |= static_cast<uint32_t>(data[i]) << (8 * i);
+    }
+    return value;
+}
+
 uint32_t DivideRoundUp(const uint32_t value, const uint32_t divisor) {
     return (value + divisor - 1) / divisor;
 }
@@ -108,4 +116,15 @@ bool BmpImage::Save(const std::filesystem::path& path) const {
 
     file.close();
     return !file.fail();
+}
+
+bool ParseHeader(const uint8_t* header, BmpMetadata& meta) {
+    if (header[0] != kSignature[0] || header[1] != kSignature[1]) {
+        return false;
+    }
+
+    meta.pixel_offset = ReadLe32(header + 10);  // bfOffBits
+    meta.width = ReadLe32(header + 18);
+    meta.height = ReadLe32(header + 22);
+    return true;
 }
