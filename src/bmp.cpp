@@ -17,6 +17,9 @@ const uint32_t kResolutionUnspecified = 0;
 const uint32_t kBytesPerPixel = 3;
 const uint32_t kRowAlignment = 4;
 
+BmpImage::BmpImage(uint32_t width, uint32_t height, Pixel fill):
+    width_(width), height_(height), pixels_(static_cast<size_t>(width) * height, fill) {}
+
 void PutLe16(uint8_t*& cursor, const uint16_t value) {
     cursor[0] = static_cast<uint8_t>(value & 0xFF);
     cursor[1] = static_cast<uint8_t>((value >> 8) & 0xFF);
