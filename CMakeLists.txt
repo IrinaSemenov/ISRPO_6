@@ -12,6 +12,7 @@ add_library(core
         src/main.cpp
         src/bmp.cpp
         src/bmp.h
+        src/watermark.cpp
 )
 target_include_directories(core PUBLIC src)
 
