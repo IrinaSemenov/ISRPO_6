@@ -1,3 +1,7 @@
+/** 
+* @file bmp.h 
+* @brief Функции и классы для работы с бмп. 
+*/
 #pragma once
 #include <cstdint>
 #include <filesystem>

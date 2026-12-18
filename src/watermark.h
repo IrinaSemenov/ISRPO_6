@@ -1,3 +1,8 @@
+/** 
+* @file watermark.h 
+* @brief Функции для объединения бмп. 
+*/
+
 #pragma once
 #include "bmp.h"
 
@@ -5,21 +10,26 @@
  * @brief Коды, которые возвращает ReturnCodes ApplyWatermark
  */
 enum class ReturnCodes {
-    kAllGood, /// Функция отработала
+    kAllGood,  /// Функция отработала
 
-    kWatermarkBiggerThanOrig, /// Ватермарка больше самого изображения
+    kWatermarkBiggerThanOrig,  /// Ватермарка больше самого изображения
 
-    kWatermarkZeroSize, /// Ватермарка со стороной 0
+    kWatermarkZeroSize,  /// Ватермарка со стороной 0
 
-    kError /// Ошибка на адресации к пикселю
+    kError  /// Ошибка на адресации к пикселю
 };
 
 /**
  * @brief Коды, обозначающие позицию вотермарки
  */
 
-enum class PositionForWaterMark { kCenter, kLeftUp, kLeftDown, kRightUp, kRightDown};
-
+enum class PositionForWaterMark {
+    kCenter,
+    kLeftUp,
+    kLeftDown,
+    kRightUp,
+    kRightDown
+};
 
 /**
  * @brief Наложение вотермарки на оригинальное изображение.
