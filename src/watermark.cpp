@@ -11,6 +11,8 @@ static uint8_t SumTwoPixels(uint8_t first_p, uint8_t second_p,
     return rez_p;
 }
 
+
+
 ReturnCodes ApplyWatermark(BmpImage& original, BmpImage& watermark,
                            uint8_t opacity, PositionForWaterMark position) {
     if (watermark.Height() > original.Height() ||
