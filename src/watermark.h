@@ -9,7 +9,7 @@
 /**
  * @brief Коды, которые возвращает ReturnCodes ApplyWatermark
  */
-enum class ReturnCodes {
+enum ReturnCodes {
     kAllGood,  /// Функция отработала
 
     kWatermarkBiggerThanOrig,  /// Ватермарка больше самого изображения
@@ -23,7 +23,7 @@ enum class ReturnCodes {
  * @brief Коды, обозначающие позицию вотермарки
  */
 
-enum class PositionForWaterMark {
+enum PositionForWaterMark {
     kCenter,
     kLeftUp,
     kLeftDown,
