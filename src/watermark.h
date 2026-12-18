@@ -1,19 +1,17 @@
 #pragma once
 #include "bmp.h"
 
-/*
-kAllGood                    - Функция отработала
-kWatermarkBiggerThanOrig    - Ватермарка больше самого изображения
-kWatermarkZeroSize          - Ватермарка со стороной 0
-kError                      - Ошибка на адресации к пикселю
-
-*/
-
+/**
+ * @brief Коды, которые возвращает ReturnCodes ApplyWatermark
+ */
 enum ReturnCodes {
-    kAllGood,
-    kWatermarkBiggerThanOrig,
-    kWatermarkZeroSize,
-    kError
+    kAllGood, /// Функция отработала
+
+    kWatermarkBiggerThanOrig, /// Ватермарка больше самого изображения
+
+    kWatermarkZeroSize, /// Ватермарка со стороной 0
+
+    kError /// Ошибка на адресации к пикселю
 };
 
 enum PositionForWaterMark { kCenter, kLeftUp, kLeftDown, kRightUp, kRightDown};

@@ -11,6 +11,18 @@ static uint8_t SumTwoPixels(uint8_t first_p, uint8_t second_p,
     return rez_p;
 }
 
+/**
+ * @brief Наложение вотермарки на оригинальное изображение.
+ *
+ * Накладывает на оригинальное изображение вотермарку по параметрам.
+ *
+ * @param original Оригинальное бмп.
+ * @param b Вотермарка бмп.
+ * @param opacity Непрозрачность наложения.
+ * @param position Позиция для наложения
+ * @return Статус работы.
+ */
+
 ReturnCodes ApplyWatermark(BmpImage& original, BmpImage& watermark,
                            uint8_t opacity, PositionForWaterMark position) {
     if (watermark.Height() > original.Height() ||
