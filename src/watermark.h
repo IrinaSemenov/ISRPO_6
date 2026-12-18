@@ -14,7 +14,23 @@ enum ReturnCodes {
     kError /// Ошибка на адресации к пикселю
 };
 
+/**
+ * @brief Коды, обозначающие позицию вотермарки
+ */
+
 enum PositionForWaterMark { kCenter, kLeftUp, kLeftDown, kRightUp, kRightDown};
 
+
+/**
+ * @brief Наложение вотермарки на оригинальное изображение.
+ *
+ * Накладывает на оригинальное изображение вотермарку по параметрам.
+ *
+ * @param original Оригинальное бмп.
+ * @param b Вотермарка бмп.
+ * @param opacity Непрозрачность наложения.
+ * @param position Позиция для наложения
+ * @return Статус работы.
+ */
 ReturnCodes ApplyWatermark(BmpImage& original, BmpImage& watermark,
                            uint8_t opacity, PositionForWaterMark position);
